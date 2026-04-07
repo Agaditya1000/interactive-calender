@@ -1,0 +1,311 @@
+.calendar-root {
+  background: var(--bg-calendar);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-premium);
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+/* Spiral Binder */
+.spiral-binder {
+  height: 24px;
+  background-color: #eee;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid #ddd;
+  padding: 0 40px;
+}
+
+.spiral-eye {
+  width: 14px;
+  height: 20px;
+  border: 2.5px solid #555;
+  border-radius: 6px;
+  margin-top: -10px;
+  background: white;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 30%;
+  background: var(--primary);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: white;
+  z-index: 2;
+  transition: background 0.5s ease;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.hero-year {
+  font-size: 1.5rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.hero-month {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Main Content Area */
+.content-area {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  padding: 2.5rem;
+  gap: 2.5rem;
+  background: white;
+}
+
+/* Notes Section */
+.notes-container {
+  border-right: 1px solid #f0f0f0;
+  padding-right: 2.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.notes-label {
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: var(--primary);
+  font-size: 1rem;
+  transition: color 0.5s ease;
+}
+
+.notes-paper {
+  background-image: linear-gradient(#f0f0f0 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+  line-height: 2.2rem;
+  padding: 0 10px;
+  width: 100%;
+  min-height: 300px;
+  border: none;
+  background-attachment: local;
+  resize: none;
+  font-family: inherit;
+  font-size: 1.05rem;
+  color: #444;
+}
+
+.notes-paper:focus {
+  outline: none;
+}
+
+.clear-range-btn {
+  margin-top: 1.5rem;
+  padding: 0.6rem 1rem;
+  background: #fdf2f2;
+  color: #bc1c1c;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+}
+
+.clear-range-btn:hover {
+  background: #fee2e2;
+}
+
+/* Calendar Grid */
+.calendar-grid-container {
+  flex-grow: 1;
+}
+
+.grid-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 1.5rem;
+}
+
+.day-name {
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #bbb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.grid-body {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  perspective: 1000px;
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+  border: 1px solid transparent;
+}
+
+.day-cell:hover:not(.other-month, .range-start, .range-end) {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.other-month {
+  color: #ddd;
+  cursor: default;
+}
+
+/* Range Highlighting */
+.range-start {
+  background: var(--primary) !important;
+  color: white !important;
+  border-radius: 12px 0 0 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.range-end {
+  background: var(--primary) !important;
+  color: white !important;
+  border-radius: 0 12px 12px 0 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.range-btw {
+  background: var(--primary-light) !important;
+  border-radius: 0 !important;
+  color: var(--primary);
+}
+
+.range-single {
+  border-radius: 12px !important;
+}
+
+/* Holiday Marker */
+.holiday-dot {
+  position: absolute;
+  bottom: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.6;
+}
+
+/* Weekend Styling */
+.weekday-6, .weekday-0 {
+  color: var(--primary);
+  opacity: 0.8;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .calendar-root {
+    border-radius: 0;
+  }
+
+  .content-area {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+  
+  .notes-container {
+    border-right: none;
+    border-bottom: 1px solid #f0f0f0;
+    padding-right: 0;
+    padding-bottom: 2.5rem;
+    order: 2;
+  }
+  
+  .hero-section {
+    height: 250px;
+  }
+
+  .hero-overlay {
+    left: 0;
+    clip-path: none;
+    background: linear-gradient(transparent, var(--primary));
+    width: 100%;
+    align-items: center;
+    padding: 1.5rem;
+  }
+
+  .hero-month {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .spiral-binder {
+    gap: 8px;
+    padding: 0 20px;
+  }
+  
+  .spiral-eye {
+    width: 10px;
+    height: 16px;
+  }
+
+  .content-area {
+    padding: 1.2rem;
+  }
+
+  .day-cell {
+    font-size: 0.95rem;
+    border-radius: 8px;
+  }
+  
+  .grid-body {
+    gap: 4px;
+  }
+}
