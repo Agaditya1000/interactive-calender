@@ -221,8 +221,11 @@ const renderDays = (currentDate, rangeStart, rangeEnd, hoverDay, onClick, onHove
     // Preview range when hovering
     const isHoverRange = rangeStart && !rangeEnd && hoverDay && day > rangeStart && day <= hoverDay;
 
+    const isToday = isSameDay(day, new Date());
+
     let cellClass = "day-cell";
     if (!isCurrentMonth) cellClass += " other-month";
+    if (isToday) cellClass += " is-today";
     if (isStart) cellClass += " range-start";
     if (isEnd) cellClass += " range-end";
     if (isRange && !isStart && !isEnd) cellClass += " range-btw";

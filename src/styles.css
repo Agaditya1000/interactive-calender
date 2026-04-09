@@ -205,6 +205,12 @@
   cursor: default;
 }
 
+.is-today {
+  border: 2px solid var(--primary) !important;
+  color: var(--primary);
+  font-weight: 800 !important;
+}
+
 /* Range Highlighting */
 .range-start {
   background: var(--primary) !important;
